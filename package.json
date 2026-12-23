@@ -1,0 +1,22 @@
+{
+  "name": "chartlens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ChartLens: a hand-rolled SMART on FHIR patient summary app",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.server.json && tsc -p tsconfig.web.json",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "pretest": "npm run build",
+    "test": "node --test \"dist/**/*.test.js\"",
+    "seed": "tsc -p tsconfig.server.json && node --env-file=.env dist/seed/index.js"
+  },
+  "devDependencies": {
+    "@types/fhir": "^0.0.44",
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}
